@@ -333,7 +333,7 @@ export class TpClient {
     }) as T
   }
 
-  async updateBug<T>({ id, title, bugContent, origin, releaseId, projectId, teamId, entityStateId, tags, teamIterationId }: { id: string, title?: string, bugContent?: string, origin?: string, releaseId?: string, projectId?: string, teamId?: string, entityStateId?: string, tags?: string, teamIterationId?: string }): Promise<T> {
+  async updateBug<T>({ id, title, bugContent, origin, releaseId, projectId, teamId, entityStateId, tags, teamIterationId, priorityId, severityId }: { id: string, title?: string, bugContent?: string, origin?: string, releaseId?: string, projectId?: string, teamId?: string, entityStateId?: string, tags?: string, teamIterationId?: string, priorityId?: string, severityId?: string }): Promise<T> {
     const bug: Record<string, any> = { "Id": id }
 
     if (title) bug["Name"] = title
@@ -355,6 +355,8 @@ export class TpClient {
     if (entityStateId) bug["entityState"] = { "Id": entityStateId }
     if (tags) bug["Tags"] = tags
     if (teamIterationId) bug["TeamIteration"] = { "Id": teamIterationId }
+    if (priorityId) bug["Priority"] = { "Id": priorityId }
+    if (severityId) bug["Severity"] = { "Id": severityId }
 
     return this.post<any, T>({
       pathParam: ["bugs"],
